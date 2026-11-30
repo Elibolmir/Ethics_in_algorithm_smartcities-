@@ -4,116 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMN Hub CEE</title>
-<meta name="description" content="OMN Hub CEE: Centro Especial de Empleo tecnológico. Agro-Tech, IA y realidades extendidas, consultoría ética e igualdad, gobernanza de datos y formación.">
+<meta name="description" content="OMN Hub CEE: Centro Especial de Empleo tecnológico. Formación, igualdad, IA, gobernanza de datos y agro-tech. Web accesible para personas con discapacidad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FBFAF7; --surface:#FFFFFF; --ink:#14161A; --muted:#454B55;
-    --line:#D9D6CE; --accent:#0F4C81; --accent-ink:#FFFFFF; --soft:#EAF1F8;
+    --bg:#FBFAF7; --surface:#FFFFFF; --ink:#14161A; --muted:#3F454F;
+    --line:#CFCBC2; --accent:#0F4C81; --accent-ink:#FFFFFF; --soft:#EAF1F8;
+    --buy:#1F6B35; --buy-ink:#FFFFFF;
     --a1:#2E6B3A; --a2:#0F4C81; --a3:#7A3E8E; --a4:#8A4B0F; --a5:#9C2F3A;
-    --focus:#F2B705;
+    --focus:#F2B705; --fs:1.125rem; --ls:.01em; --ws:.06em; --lh:1.7;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#111317; --surface:#1A1D23; --ink:#F1F0EC; --muted:#C2C6CD;
-      --line:#30343C; --accent:#7FB2E5; --accent-ink:#0B1520; --soft:#1C2734;
-      --a1:#7CC48A; --a2:#7FB2E5; --a3:#C99BD8; --a4:#E0A766; --a5:#EE8A94;
+      --bg:#111317; --surface:#1A1D23; --ink:#F1F0EC; --muted:#C9CDD4;
+      --line:#3A3F48; --accent:#8CBCEB; --accent-ink:#0B1520; --soft:#1C2734;
+      --buy:#7CD08F; --buy-ink:#0B1A10;
+      --a1:#7CC48A; --a2:#8CBCEB; --a3:#C99BD8; --a4:#E0A766; --a5:#EE8A94;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#111317; --surface:#1A1D23; --ink:#F1F0EC; --muted:#C2C6CD;
-    --line:#30343C; --accent:#7FB2E5; --accent-ink:#0B1520; --soft:#1C2734;
-    --a1:#7CC48A; --a2:#7FB2E5; --a3:#C99BD8; --a4:#E0A766; --a5:#EE8A94;
+    --bg:#111317; --surface:#1A1D23; --ink:#F1F0EC; --muted:#C9CDD4;
+    --line:#3A3F48; --accent:#8CBCEB; --accent-ink:#0B1520; --soft:#1C2734;
+    --buy:#7CD08F; --buy-ink:#0B1A10;
+    --a1:#7CC48A; --a2:#8CBCEB; --a3:#C99BD8; --a4:#E0A766; --a5:#EE8A94;
   }
+  /* Modo alto contraste (botón de accesibilidad) */
+  :root.hc{
+    --bg:#000; --surface:#000; --ink:#FFF; --muted:#FFF; --line:#FFF;
+    --accent:#FFE500; --accent-ink:#000; --soft:#000; --buy:#FFE500; --buy-ink:#000;
+    --a1:#FFF; --a2:#FFF; --a3:#FFF; --a4:#FFF; --a5:#FFF;
+  }
+  :root.fs1{--fs:1.3rem} :root.fs2{--fs:1.5rem}
+  :root.spacing{--ls:.06em; --ws:.18em; --lh:2}
+  :root.ulinks a{text-decoration:underline !important}
+
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Atkinson Hyperlegible", Verdana, Arial, sans-serif;
-    font-size:1.125rem; line-height:1.7; letter-spacing:.01em; word-spacing:.06em;
+    font-size:var(--fs); line-height:var(--lh); letter-spacing:var(--ls); word-spacing:var(--ws);
   }
   a{color:var(--accent)}
-  a:focus-visible, button:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
-  .wrap{max-width:1120px; margin:0 auto; padding:0 16px}
-  .skip{position:absolute; left:-999px; top:8px; background:var(--accent); color:var(--accent-ink); padding:8px 14px; border-radius:6px}
-  .skip:focus{left:16px; z-index:100}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 16px}
+  .skip{position:absolute; left:-999px; top:8px; background:var(--accent); color:var(--accent-ink); padding:10px 16px; border-radius:6px; z-index:200}
+  .skip:focus{left:16px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
 
-  header{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line)}
+  /* Barra de accesibilidad */
+  .a11y{background:var(--ink); color:var(--bg)}
+  .a11y .wrap{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:8px; padding-bottom:8px}
+  .a11y strong{margin-right:6px; font-size:.95rem}
+  .a11y button{font:inherit; font-size:.95rem; font-weight:700; padding:6px 12px; border-radius:8px; border:2px solid var(--bg); background:transparent; color:var(--bg); cursor:pointer; min-height:40px}
+  .a11y button[aria-pressed="true"]{background:var(--bg); color:var(--ink)}
+
+  header.site{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line)}
   .bar{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px}
   .brand{font-weight:700; font-size:1.3rem; text-decoration:none; color:var(--ink); white-space:nowrap}
   .brand span{color:var(--accent)}
-  nav ul{list-style:none; display:flex; gap:22px; margin:0; padding:0}
+  nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0}
   nav a{color:var(--ink); text-decoration:none; font-weight:700; font-size:1rem}
   nav a:hover{text-decoration:underline}
-  .menu-btn{display:none; background:none; border:2px solid var(--ink); color:var(--ink); border-radius:8px; padding:6px 12px; font:inherit; font-weight:700; cursor:pointer}
-  @media (max-width:860px){
+  .menu-btn{display:none; background:none; border:2px solid var(--ink); color:var(--ink); border-radius:8px; padding:6px 12px; font:inherit; font-weight:700; cursor:pointer; min-height:44px}
+  @media (max-width:980px){
     .menu-btn{display:block}
     nav ul{display:none; position:absolute; left:0; right:0; top:68px; flex-direction:column; gap:0; background:var(--bg); border-bottom:1px solid var(--line)}
     nav ul.open{display:flex}
     nav li a{display:block; padding:14px 16px; border-top:1px solid var(--line)}
   }
 
-  section{padding:72px 0; border-bottom:1px solid var(--line)}
+  section{padding:64px 0; border-bottom:1px solid var(--line)}
   h1,h2,h3{line-height:1.25; margin:0 0 .6em}
   h1{font-size:clamp(2rem,5vw,3.2rem)}
   h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
-  h3{font-size:1.25rem}
-  p{margin:0 0 1em; max-width:68ch}
-  .eyebrow{display:inline-block; font-weight:700; font-size:.95rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:12px}
-  .lead{font-size:1.3rem; color:var(--muted)}
+  h3{font-size:1.2em}
+  p{margin:0 0 1em; max-width:70ch}
+  .eyebrow{display:inline-block; font-weight:700; font-size:.95rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:10px}
+  .lead{font-size:1.25em; color:var(--muted)}
 
-  .hero{padding:96px 0 80px; background:var(--soft)}
-  .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:28px}
-  .btn{display:inline-block; padding:14px 24px; border-radius:10px; font-weight:700; text-decoration:none; border:2px solid var(--accent)}
+  .hero{padding:72px 0 64px; background:var(--soft)}
+  .quick{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); margin-top:28px}
+  .quick a, .quick button{display:flex; flex-direction:column; gap:4px; text-align:left; padding:18px; border-radius:14px; border:2px solid var(--accent); background:var(--surface); color:var(--ink); text-decoration:none; font:inherit; cursor:pointer}
+  .quick b{font-size:1.1em; color:var(--accent)}
+  .quick span{font-size:.95em; color:var(--muted)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 22px; border-radius:10px; font:inherit; font-weight:700; text-decoration:none; border:2px solid var(--accent); cursor:pointer}
   .btn.primary{background:var(--accent); color:var(--accent-ink)}
   .btn.ghost{color:var(--accent); background:transparent}
-  .status{margin-top:28px; padding:14px 18px; border-left:5px solid var(--focus); background:var(--surface); max-width:68ch; font-size:1rem}
+  .btn.buy{background:var(--buy); border-color:var(--buy); color:var(--buy-ink)}
+  .row{display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:14px}
 
   .grid{display:grid; gap:20px}
   .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:26px}
-  .card p:last-child{margin-bottom:0}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column}
+  .card p:last-of-type{margin-bottom:0}
   .area{border-top:8px solid var(--c)}
   .num{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:var(--c); color:var(--bg); font-weight:700; margin-bottom:12px}
-  .area ul{margin:0; padding-left:1.2em}
-  .area li{margin-bottom:.35em}
-  .tag{display:inline-block; font-size:.85rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-top:10px}
+  .card ul{margin:0 0 .5em; padding-left:1.2em}
+  .tag{align-self:flex-start; font-size:.85em; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-bottom:10px}
+  .price{font-size:1.35em; font-weight:700; margin:.4em 0 0}
+  .meta{font-size:.95em; color:var(--muted)}
+  .note{padding:14px 18px; border-left:5px solid var(--focus); background:var(--surface); max-width:70ch; font-size:1rem; margin-top:20px}
 
-  .stat{font-size:2.2rem; font-weight:700; color:var(--accent); line-height:1.1; margin-bottom:6px}
-  .src{font-size:.9rem; color:var(--muted)}
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px}
+  .filters button{font:inherit; font-weight:700; padding:8px 14px; min-height:44px; border-radius:999px; border:2px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+
   .steps{counter-reset:s; list-style:none; padding:0; margin:0}
   .steps li{counter-increment:s; position:relative; padding:0 0 18px 56px}
   .steps li::before{content:counter(s); position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-weight:700; display:flex; align-items:center; justify-content:center}
 
-  form{display:grid; gap:16px; max-width:640px}
-  label{font-weight:700; display:block; margin-bottom:6px}
+  /* Diálogos (formularios) */
+  dialog{width:min(680px, calc(100% - 32px)); max-height:calc(100vh - 32px); border:2px solid var(--ink); border-radius:16px; padding:0; background:var(--bg); color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  .dlg-head{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 22px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg)}
+  .dlg-head h2{margin:0; font-size:1.4rem}
+  .dlg-body{padding:22px}
+  .x{font:inherit; font-weight:700; background:none; border:2px solid var(--ink); color:var(--ink); border-radius:8px; min-height:44px; padding:6px 12px; cursor:pointer}
+  form{display:grid; gap:16px}
+  label, legend{font-weight:700; display:block; margin-bottom:6px}
+  .hint{font-weight:400; font-size:.92em; color:var(--muted); display:block}
   input, select, textarea{width:100%; font:inherit; padding:12px 14px; border:2px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink)}
-  input:focus, select:focus, textarea:focus{border-color:var(--accent); outline:none}
-  button.btn{cursor:pointer; font:inherit; font-weight:700}
+  input:focus, select:focus, textarea:focus{border-color:var(--accent); outline:3px solid var(--focus)}
+  fieldset{border:1px solid var(--line); border-radius:10px; padding:14px}
+  .check{display:flex; gap:10px; align-items:flex-start; font-weight:400}
+  .check input{width:24px; height:24px; flex:none; margin-top:4px}
+  .msg{padding:14px; border-radius:10px; border:2px solid var(--accent); display:none}
+  .msg.show{display:block}
 
   footer{padding:40px 0; font-size:1rem; color:var(--muted)}
   footer .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .theme{background:none; border:2px solid var(--line); color:var(--ink); border-radius:8px; padding:6px 12px; font:inherit; cursor:pointer}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<header>
+<!-- ===================== BARRA DE ACCESIBILIDAD ===================== -->
+<div class="a11y" role="region" aria-label="Opciones de accesibilidad">
+  <div class="wrap">
+    <strong>Accesibilidad:</strong>
+    <button type="button" id="a-size">Texto más grande</button>
+    <button type="button" id="a-hc" aria-pressed="false">Alto contraste</button>
+    <button type="button" id="a-sp" aria-pressed="false">Espaciado dislexia</button>
+    <button type="button" id="a-ul" aria-pressed="false">Subrayar enlaces</button>
+    <button type="button" id="a-theme">Modo claro / oscuro</button>
+    <button type="button" id="a-read" aria-pressed="false">Escuchar la página</button>
+    <button type="button" id="a-reset">Restablecer</button>
+  </div>
+</div>
+
+<header class="site">
   <div class="wrap bar">
     <a class="brand" href="#inicio">OMN <span>Hub</span> CEE</a>
     <nav aria-label="Principal">
       <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
       <ul id="menu">
-        <li><a href="#quienes">Quiénes somos</a></li>
-        <li><a href="#areas">Áreas</a></li>
-        <li><a href="#soluciones">Soluciones</a></li>
-        <li><a href="#empresas">Para empresas</a></li>
-        <li><a href="#matr3x">Matr3x</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#igualdad">Igualdad</a></li>
+        <li><a href="#areas">Servicios</a></li>
+        <li><a href="#saps">SAPS</a></li>
+        <li><a href="#empleo">Trabaja con nosotros</a></li>
+        <li><a href="#noticias">Noticias</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -122,239 +178,445 @@
 
 <main id="main">
 
-<!-- HERO -->
+<!-- ===================== PORTADA ===================== -->
 <section class="hero" id="inicio">
   <div class="wrap">
     <span class="eyebrow">Centro Especial de Empleo tecnológico · Murcia</span>
     <h1>Recapacitando al mundo.</h1>
-    <p class="lead">Transformamos el empleo de las personas con discapacidad uniendo tecnología avanzada, ética y compromiso social.</p>
-    <div class="cta">
-      <a class="btn primary" href="#areas">Conocer las 5 áreas</a>
-      <a class="btn ghost" href="#empresas">Soy una empresa</a>
+    <p class="lead">Empleo, formación y tecnología ética hechos por y para personas con discapacidad.</p>
+    <div class="quick">
+      <a href="#formacion"><b>Formación</b><span>Cursos online, presenciales e inmersivos.</span></a>
+      <a href="#igualdad"><b>Plan de igualdad</b><span>Equal AI y formación en igualdad.</span></a>
+      <button type="button" data-open="dlg-empleo"><b>Trabaja con nosotros</b><span>Envía tus datos en 3 minutos.</span></button>
+      <button type="button" data-open="dlg-saps"><b>Conectar con SAPS</b><span>Apoyo personal y social.</span></button>
+      <a href="#noticias"><b>Noticias</b><span>Tecnología y discapacidad.</span></a>
+      <a href="#empresas"><b>Soy una empresa</b><span>Cumple la cuota del 2 %.</span></a>
     </div>
-    <p class="status"><strong>Estado:</strong> OMN Hub CEE, S.L. se encuentra en trámite de calificación como Centro Especial de Empleo ante el Servicio Regional de Empleo y Formación (SEF) de la Región de Murcia. La actividad productiva comenzará tras la resolución favorable.</p>
   </div>
 </section>
 
-<!-- QUIÉNES SOMOS -->
-<section id="quienes">
+<!-- ===================== FORMACIÓN ===================== -->
+<section id="formacion">
   <div class="wrap">
-    <span class="eyebrow">Quiénes somos</span>
-    <h2>Un CEE pionero que va más allá de la integración al uso</h2>
-    <div class="grid g2">
-      <div class="card">
-        <h3>Misión</h3>
-        <p>Transformar el paradigma del empleo con soluciones tecnológicas que eliminan barreras y maximizan el potencial humano, para hacer del mundo laboral un lugar más justo y accesible.</p>
-      </div>
-      <div class="card">
-        <h3>Visión</h3>
-        <p>Un espacio sin sesgos —en realidad física y virtual, disponible 24/7— donde cada persona con discapacidad se desarrolla y llega a su mejor versión, en el trabajo y en su vida personal.</p>
-      </div>
-      <div class="card">
-        <h3>Equipo</h3>
-        <p>Equipo fundador multidisciplinar con especialización en Data Science, Estadística, Derecho, Recursos Humanos y Física. Dirige el proyecto <strong>Elisabet Bolarín Miró</strong>, CEO.</p>
-      </div>
-      <div class="card">
-        <h3>Compromiso</h3>
-        <p>Alineamiento con los Objetivos de Desarrollo Sostenible (ODS) y actividad tecnológica bajo el Reglamento (UE) 2024/1689 de Inteligencia Artificial (AI Act).</p>
-      </div>
+    <span class="eyebrow">Área 5 · Academia</span>
+    <h2>Formación en todas las realidades</h2>
+    <p>Presencial en Murcia, online o en realidad virtual. Pago seguro e inscripción inmediata.</p>
+    <div class="filters" role="group" aria-label="Filtrar cursos por modalidad">
+      <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-filter="Online" aria-pressed="false">Online</button>
+      <button type="button" data-filter="Presencial" aria-pressed="false">Presencial</button>
+      <button type="button" data-filter="Realidad virtual" aria-pressed="false">Realidad virtual</button>
     </div>
+    <div class="grid g3" id="cursos" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ÁREAS -->
+<!-- ===================== IGUALDAD ===================== -->
+<section id="igualdad">
+  <div class="wrap">
+    <span class="eyebrow">Área Equality</span>
+    <h2>Igualdad: plan, cumplimiento y formación</h2>
+    <p>Las empresas de 50 o más personas trabajadoras están obligadas a tener un Plan de Igualdad registrado (LO 3/2007 y RD 901/2020). Lo hacemos con <strong>Equal AI</strong>, nuestra inteligencia artificial, y con consultoras especializadas.</p>
+    <h3>Servicios de igualdad</h3>
+    <div class="grid g3" id="igualdad-servicios"></div>
+    <h3 style="margin-top:40px">Formación específica en igualdad</h3>
+    <div class="grid g3" id="igualdad-formacion"></div>
+  </div>
+</section>
+
+<!-- ===================== SERVICIOS (5 ÁREAS) ===================== -->
 <section id="areas">
   <div class="wrap">
-    <span class="eyebrow">Áreas de negocio</span>
+    <span class="eyebrow">Servicios</span>
     <h2>Cinco áreas, un mismo propósito</h2>
-    <p>Cada área genera empleo de calidad para personas con discapacidad y responde a una demanda de mercado con base normativa.</p>
+    <p>Cada contrato genera empleo de calidad para personas con discapacidad.</p>
     <div class="grid g3">
       <article class="card area" style="--c:var(--a1)">
         <div class="num" aria-hidden="true">1</div>
         <h3>Plantas medicinales Agro-Tech</h3>
-        <p>Investigación, semillero, plantación, transformación y comercialización de plantas medicinales con agricultura de precisión.</p>
-        <ul><li>Moringa oleifera</li><li>Artemisia annua</li><li>Aceite esencial de limón</li></ul>
-        <span class="tag">Buenas prácticas GACP</span>
+        <p>Cultivo de precisión, transformación y venta a granel de Moringa oleifera, Artemisia annua y aceite esencial de limón.</p>
+        <div class="row"><button class="btn ghost" data-quote="Agro-Tech: pedido a granel">Reservar pedido a granel</button></div>
       </article>
       <article class="card area" style="--c:var(--a2)">
         <div class="num" aria-hidden="true">2</div>
         <h3>IA, realidades extendidas y blockchain</h3>
-        <p>Productos propios y desarrollos a medida en Inteligencia Artificial, Realidad Virtual, Aumentada, Mixta y Extendida, blockchain y criptoactivos.</p>
-        <ul><li>Equal AI</li><li>OMN Hub Human Balance</li><li>Desarrollo para terceros</li></ul>
-        <span class="tag">AI Act · MiCA</span>
+        <p>Desarrollo a medida en IA, RV/RA/RM, blockchain y ciberseguridad, conforme al AI Act y a MiCA. Productos propios: Equal AI y OMN Hub Human Balance.</p>
+        <div class="row"><button class="btn ghost" data-quote="Desarrollo tecnológico a medida">Pedir presupuesto</button></div>
       </article>
       <article class="card area" style="--c:var(--a3)">
         <div class="num" aria-hidden="true">3</div>
-        <h3>Consultoría y auditoría: ética, física e igualdad</h3>
-        <ul>
-          <li><strong>Ética en IA:</strong> conformidad AI Act, sesgos algorítmicos, gobernanza ética.</li>
-          <li><strong>Física:</strong> accesibilidad universal y PRL adaptada.</li>
-          <li><strong>Igualdad:</strong> planes de igualdad, auditorías retributivas, protocolos LGTBI, canal ético.</li>
-        </ul>
+        <h3>Consultoría: ética, física e igualdad</h3>
+        <p>Auditoría ética de algoritmos (AI Act), accesibilidad universal y prevención de riesgos adaptada, e igualdad.</p>
+        <div class="row"><button class="btn ghost" data-quote="Consultoría ética / accesibilidad">Pedir presupuesto</button></div>
       </article>
       <article class="card area" style="--c:var(--a4)">
         <div class="num" aria-hidden="true">4</div>
         <h3>Gobernanza de datos, seguridad y defensa</h3>
-        <ul>
-          <li>Estrategia y arquitectura de datos (Reglamento UE 2022/868).</li>
-          <li>Ciberseguridad: NIS2, ENS, RGPD/LOPDGDD, respuesta a incidentes.</li>
-          <li>Defensa y sector público: en desarrollo, sujeto a habilitaciones del CCN.</li>
-        </ul>
+        <p>Estrategia de datos (Reglamento UE 2022/868), ciberseguridad NIS2 y ENS, RGPD y respuesta a incidentes.</p>
+        <div class="row"><button class="btn ghost" data-quote="Gobernanza de datos y ciberseguridad">Pedir presupuesto</button></div>
       </article>
       <article class="card area" style="--c:var(--a5)">
         <div class="num" aria-hidden="true">5</div>
-        <h3>Formación en todas las realidades</h3>
-        <ul>
-          <li>Presencial y online: IA ética, blockchain, igualdad, discapacidad, datos, ciberseguridad, agro-tech.</li>
-          <li>Formación inmersiva en RV / RA / RM.</li>
-          <li>Matr3x International Congress.</li>
-        </ul>
+        <h3>Formación y Matr3x Congress</h3>
+        <p>Academia tecnológica inclusiva y congreso internacional de transferencia de conocimiento con perspectiva ética.</p>
+        <div class="row">
+          <a class="btn ghost" href="#formacion">Ver cursos</a>
+          <a class="btn ghost" href="https://matr3x.es" rel="noopener" target="_blank">Matr3x<span class="sr"> (se abre en otra pestaña)</span></a>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- SOLUCIONES -->
-<section id="soluciones">
-  <div class="wrap">
-    <span class="eyebrow">Soluciones propias</span>
-    <h2>Tecnología construida sobre la ética</h2>
-    <div class="grid g2">
-      <article class="card">
-        <h3>Equal AI</h3>
-        <p>Inteligencia Artificial que automatiza la elaboración, el seguimiento y la auditoría de los Planes de Igualdad: análisis de plantilla, detección de brechas salariales e informes conformes al RD 901/2020 y RD 902/2020.</p>
-        <p>Incluye un espacio de Realidad Virtual para las reuniones del Comité de Igualdad y la formación, accesible con gafas o desde el navegador.</p>
-        <span class="tag">En desarrollo</span>
-      </article>
-      <article class="card">
-        <h3>OMN Hub · Human Balance</h3>
-        <p>Plataforma de IA ética para el bienestar integral de la persona, en cuatro dimensiones: <strong>existencia, nutrición, deporte y comunidad</strong>.</p>
-        <p>Amplía los Servicios de Ajuste Personal y Social (RD 469/2006): conexión con personal sanitario, citas de rehabilitación y comunidad en entorno inmersivo o app.</p>
-        <span class="tag">En desarrollo</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- EMPRESAS -->
+<!-- ===================== EMPRESAS (LISMI) ===================== -->
 <section id="empresas">
   <div class="wrap">
-    <span class="eyebrow">Para empresas de más de 50 personas</span>
+    <span class="eyebrow">Para empresas</span>
     <h2>Cumpla la cuota del 2 % contratando con un CEE</h2>
-    <p>La ley obliga a las empresas de 50 o más trabajadores a reservar el 2 % de la plantilla a personas con discapacidad (RDL 1/2013). Con certificado de excepcionalidad, puede cumplirse mediante medidas alternativas, como contratar bienes o servicios con un Centro Especial de Empleo (RD 364/2005).</p>
-    <div class="grid g3" style="margin:28px 0">
-      <div class="card">
-        <div class="stat">2 %</div>
-        <p>Cuota de reserva en empresas de 50 o más trabajadores.</p>
-        <p class="src">RDL 1/2013, art. 42</p>
-      </div>
-      <div class="card">
-        <div class="stat">3 × IPREM</div>
-        <p>Importe mínimo anual de contratación con un CEE por cada puesto no cubierto.</p>
-        <p class="src">RD 364/2005</p>
-      </div>
-      <div class="card">
-        <div class="stat">5 áreas</div>
-        <p>Servicios tecnológicos de alto valor con los que computar la medida alternativa.</p>
-        <p class="src">OMN Hub CEE</p>
-      </div>
-    </div>
-    <h3>Cómo trabajar con nosotros</h3>
+    <p>Las empresas de 50 o más trabajadores deben reservar el 2 % de la plantilla a personas con discapacidad (RDL 1/2013, art. 42). Con certificado de excepcionalidad pueden cumplir contratando bienes o servicios con un Centro Especial de Empleo, por un importe mínimo anual de 3 veces el IPREM por cada puesto no cubierto (RD 364/2005).</p>
     <ol class="steps">
-      <li><strong>Diagnóstico.</strong> Analizamos su obligación y el número de puestos no cubiertos.</li>
-      <li><strong>Selección de servicio.</strong> Elegimos el área que aporta más valor a su organización.</li>
-      <li><strong>Contrato mercantil.</strong> Formalizamos el servicio como medida alternativa documentada.</li>
-      <li><strong>Impacto medible.</strong> Recibe informes de servicio e impacto social.</li>
+      <li><strong>Diagnóstico.</strong> Calculamos su obligación y los puestos no cubiertos.</li>
+      <li><strong>Servicio.</strong> Elegimos el área que más valor aporta: formación, igualdad, tecnología, datos o agro-tech.</li>
+      <li><strong>Contrato.</strong> Formalizamos la medida alternativa con toda la documentación.</li>
+      <li><strong>Impacto.</strong> Recibe informes de servicio e impacto social.</li>
     </ol>
+    <button class="btn primary" data-quote="Medidas alternativas LISMI (cuota 2 %)">Solicitar diagnóstico</button>
   </div>
 </section>
 
-<!-- MATR3X -->
-<section id="matr3x">
+<!-- ===================== SAPS ===================== -->
+<section id="saps">
   <div class="wrap">
-    <span class="eyebrow">Transmisión del conocimiento</span>
-    <h2>Matr3x · Move to Change International Congress</h2>
-    <p>Congreso de transferencia de conocimiento científico-empresarial con perspectiva ética. La formación genera reputación, la reputación genera proyectos y el congreso genera red y colaboración internacional.</p>
-    <a class="btn ghost" href="https://matr3x.es" rel="noopener">Visitar matr3x.es</a>
+    <span class="eyebrow">Servicios de Ajuste Personal y Social</span>
+    <h2>SAPS: te acompañamos</h2>
+    <p>Los SAPS ayudan a cada persona trabajadora a superar barreras en el trabajo y en su vida diaria (RD 469/2006). Con <strong>OMN Hub Human Balance</strong> trabajamos cuatro dimensiones: existencia, nutrición, deporte y comunidad.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Apoyo personal</h3><p>Orientación, acompañamiento y seguimiento individual.</p></div>
+      <div class="card"><h3>Salud y rehabilitación</h3><p>Conexión con personal sanitario y citas de rehabilitación.</p></div>
+      <div class="card"><h3>Comunidad</h3><p>Espacio de encuentro físico y virtual con otras personas de OMN Hub.</p></div>
+    </div>
+    <div class="row"><button class="btn primary" data-open="dlg-saps">Conectar con los SAPS</button></div>
   </div>
 </section>
 
-<!-- CONTACTO -->
+<!-- ===================== TRABAJA CON NOSOTROS ===================== -->
+<section id="empleo">
+  <div class="wrap">
+    <span class="eyebrow">Empleo</span>
+    <h2>Trabaja con nosotros</h2>
+    <p>Buscamos talento con discapacidad para nuestras cinco áreas: campo agro-tech, tecnología, consultoría, datos y formación. Adaptamos el puesto a ti.</p>
+    <div class="row"><button class="btn primary" data-open="dlg-empleo">Enviar mis datos</button></div>
+  </div>
+</section>
+
+<!-- ===================== NOTICIAS ===================== -->
+<section id="noticias">
+  <div class="wrap">
+    <span class="eyebrow">Actualidad</span>
+    <h2>Noticias: tecnología y discapacidad</h2>
+    <p>Fuentes especializadas y fiables. Los enlaces se abren en otra pestaña.</p>
+    <div class="grid g3" id="noticias-lista"></div>
+  </div>
+</section>
+
+<!-- ===================== QUIÉNES SOMOS ===================== -->
+<section id="quienes">
+  <div class="wrap">
+    <span class="eyebrow">Quiénes somos</span>
+    <h2>Un CEE tecnológico pionero</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Misión</h3><p>Transformar el paradigma del empleo con tecnología que elimina barreras y maximiza el potencial humano.</p></div>
+      <div class="card"><h3>Equipo</h3><p>Equipo fundador multidisciplinar en Data Science, Estadística, Derecho, Recursos Humanos y Física, dirigido por <strong>Elisabet Bolarín Miró</strong>, CEO.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
 <section id="contacto">
   <div class="wrap">
     <span class="eyebrow">Contacto</span>
     <h2>Hablemos</h2>
-    <p>Empresas, instituciones, personas candidatas y entidades colaboradoras.</p>
-    <!-- PENDIENTE: sustituir CONTACT_EMAIL por el correo público de OMN Hub -->
-    <form id="contact-form" data-email="CONTACT_EMAIL">
-      <div><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
-      <div><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div>
-        <label for="f-perfil">Soy…</label>
-        <select id="f-perfil" name="perfil">
-          <option>Empresa</option>
-          <option>Institución pública</option>
-          <option>Persona candidata a empleo</option>
-          <option>Entidad colaboradora o inversora</option>
-        </select>
-      </div>
-      <div>
-        <label for="f-area">Área de interés</label>
-        <select id="f-area" name="area">
-          <option>1 · Plantas medicinales Agro-Tech</option>
-          <option>2 · IA, realidades extendidas y blockchain</option>
-          <option>3 · Consultoría ética, física e igualdad</option>
-          <option>4 · Gobernanza de datos, seguridad y defensa</option>
-          <option>5 · Formación y Matr3x</option>
-        </select>
-      </div>
-      <div><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" rows="5" required></textarea></div>
-      <div><button class="btn primary" type="submit">Enviar</button></div>
-    </form>
+    <p>Empresas, instituciones, alumnado, personas candidatas y entidades colaboradoras.</p>
+    <div class="row">
+      <button class="btn primary" data-quote="Consulta general">Escribirnos</button>
+      <button class="btn ghost" data-open="dlg-empleo">Trabaja con nosotros</button>
+      <button class="btn ghost" data-open="dlg-saps">Conectar con SAPS</button>
+    </div>
   </div>
 </section>
-
 </main>
 
 <footer>
   <div class="wrap">
     <div class="grid">
       <div><strong>OMN Hub CEE, S.L.</strong><br>Murcia, España</div>
-      <div><a href="#">Aviso legal</a><br><a href="#">Política de privacidad</a><br><a href="#">Accesibilidad</a></div>
-      <div><button class="theme" id="theme-btn" type="button">Cambiar modo claro / oscuro</button></div>
+      <div><a href="#" data-pending>Aviso legal</a><br><a href="#" data-pending>Política de privacidad</a><br><a href="#" data-pending>Declaración de accesibilidad</a></div>
+      <div>Pagos procesados por pasarela segura. OMN Hub no almacena datos de tarjetas.</div>
     </div>
     <p style="margin-top:24px">© 2026 OMN Hub CEE, S.L.</p>
   </div>
 </footer>
 
+<!-- ===================== DIÁLOGO: TRABAJA CON NOSOTROS ===================== -->
+<dialog id="dlg-empleo" aria-labelledby="t-empleo">
+  <div class="dlg-head"><h2 id="t-empleo">Trabaja con nosotros</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="dlg-body">
+    <form data-form="empleo">
+      <div><label for="e-nombre">Nombre y apellidos</label><input id="e-nombre" name="nombre" autocomplete="name" required></div>
+      <div><label for="e-email">Correo electrónico</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="e-tel">Teléfono</label><input id="e-tel" name="telefono" type="tel" autocomplete="tel"></div>
+      <div><label for="e-loc">Localidad y provincia</label><input id="e-loc" name="localidad" autocomplete="address-level2"></div>
+      <div>
+        <label for="e-cert">¿Tienes certificado de discapacidad?<span class="hint">Necesario para trabajar en un Centro Especial de Empleo (mínimo 33 %).</span></label>
+        <select id="e-cert" name="certificado" required>
+          <option value="">Elige una opción</option>
+          <option>Sí, del 33 % o más</option><option>Lo estoy tramitando</option><option>No</option>
+        </select>
+      </div>
+      <div>
+        <label for="e-area">Área en la que te gustaría trabajar</label>
+        <select id="e-area" name="area">
+          <option>1 · Agro-Tech (trabajo de campo)</option><option>2 · Tecnología (IA, RV, blockchain)</option>
+          <option>3 · Consultoría e igualdad</option><option>4 · Datos y ciberseguridad</option>
+          <option>5 · Formación</option><option>Administración</option><option>Cualquiera</option>
+        </select>
+      </div>
+      <div>
+        <label for="e-jornada">Jornada que prefieres</label>
+        <select id="e-jornada" name="jornada"><option>Completa</option><option>Parcial</option><option>Indiferente</option></select>
+      </div>
+      <div><label for="e-exp">Formación y experiencia<span class="hint">Escribe lo que quieras. No hace falta que sea perfecto.</span></label><textarea id="e-exp" name="experiencia" rows="4"></textarea></div>
+      <div><label for="e-adapt">¿Necesitas alguna adaptación? (opcional)<span class="hint">Por ejemplo: lectura fácil, intérprete de lengua de signos, horario, accesibilidad física.</span></label><textarea id="e-adapt" name="adaptaciones" rows="3"></textarea></div>
+      <div><label for="e-cv">Enlace a tu CV o LinkedIn (opcional)</label><input id="e-cv" name="cv" type="url" placeholder="https://"></div>
+      <label class="check"><input type="checkbox" name="consentimiento" required> <span>Acepto que OMN Hub CEE trate mis datos, incluidos los de salud, solo para procesos de selección, según la Política de privacidad (RGPD, art. 9.2.a).</span></label>
+      <button class="btn primary" type="submit">Enviar mis datos</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: SAPS ===================== -->
+<dialog id="dlg-saps" aria-labelledby="t-saps">
+  <div class="dlg-head"><h2 id="t-saps">Conectar con los SAPS</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="dlg-body">
+    <form data-form="saps">
+      <div><label for="s-nombre">Nombre</label><input id="s-nombre" name="nombre" autocomplete="name" required></div>
+      <div><label for="s-contacto">Correo o teléfono</label><input id="s-contacto" name="contacto" required></div>
+      <div>
+        <label for="s-perfil">Soy…</label>
+        <select id="s-perfil" name="perfil"><option>Persona trabajadora de OMN Hub</option><option>Familiar</option><option>Persona interesada</option></select>
+      </div>
+      <div>
+        <label for="s-tipo">¿Qué necesitas?</label>
+        <select id="s-tipo" name="tipo">
+          <option>Apoyo personal y orientación</option><option>Apoyo emocional</option><option>Cita de rehabilitación</option>
+          <option>Nutrición o deporte</option><option>Adaptación de mi puesto</option><option>Otra cosa</option>
+        </select>
+      </div>
+      <div>
+        <label for="s-canal">¿Cómo prefieres que te contactemos?</label>
+        <select id="s-canal" name="canal"><option>Teléfono</option><option>Correo</option><option>Videollamada</option><option>Presencial</option><option>Lengua de signos</option></select>
+      </div>
+      <div><label for="s-msg">Cuéntanos (opcional)</label><textarea id="s-msg" name="mensaje" rows="4"></textarea></div>
+      <label class="check"><input type="checkbox" name="consentimiento" required> <span>Acepto que OMN Hub CEE trate mis datos, incluidos los de salud, solo para prestarme este apoyo.</span></label>
+      <p class="hint">Si es una urgencia, llama al <strong>112</strong>. Si necesitas apoyo emocional inmediato, llama al <strong>024</strong> (gratuito, 24 horas).</p>
+      <button class="btn primary" type="submit">Enviar solicitud</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: PRESUPUESTO / CONTACTO ===================== -->
+<dialog id="dlg-quote" aria-labelledby="t-quote">
+  <div class="dlg-head"><h2 id="t-quote">Solicitud</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="dlg-body">
+    <form data-form="presupuesto">
+      <div><label for="q-servicio">Servicio</label><input id="q-servicio" name="servicio" readonly></div>
+      <div><label for="q-nombre">Nombre</label><input id="q-nombre" name="nombre" autocomplete="name" required></div>
+      <div><label for="q-empresa">Empresa o entidad (opcional)</label><input id="q-empresa" name="empresa" autocomplete="organization"></div>
+      <div><label for="q-plantilla">Nº de personas en plantilla (si es empresa)</label><input id="q-plantilla" name="plantilla" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="q-email">Correo electrónico</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="q-tel">Teléfono (opcional)</label><input id="q-tel" name="telefono" type="tel" autocomplete="tel"></div>
+      <div><label for="q-msg">Mensaje</label><textarea id="q-msg" name="mensaje" rows="4"></textarea></div>
+      <label class="check"><input type="checkbox" name="consentimiento" required> <span>Acepto la Política de privacidad.</span></label>
+      <button class="btn primary" type="submit">Enviar</button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: PAGO NO CONFIGURADO ===================== -->
+<dialog id="dlg-pay" aria-labelledby="t-pay">
+  <div class="dlg-head"><h2 id="t-pay">Pago</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="dlg-body">
+    <p id="pay-text"></p>
+    <div class="row"><button class="btn primary" id="pay-quote">Reservar plaza sin pagar ahora</button></div>
+  </div>
+</dialog>
+
 <script>
-  // Menú móvil
-  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
-  btn.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    menu.classList.remove('open'); btn.setAttribute('aria-expanded', false);
-  }));
+/* =====================================================================
+   CONFIGURACIÓN — lo único que hay que rellenar para que la web cobre
+   ---------------------------------------------------------------------
+   pago:    enlace de pago de la pasarela (p. ej. Stripe Payment Link
+            "https://buy.stripe.com/..."). Vacío = botón muestra aviso.
+   precio:  texto del precio. Vacío = "Consultar precio".
+   formEndpoint: URL que recibe los formularios (p. ej. Formspree).
+   email:   correo de respaldo si no hay formEndpoint.
+   ===================================================================== */
+const CONFIG = {
+  formEndpoint: "",
+  email: "",
+};
 
-  // Tema claro/oscuro (preferencia del visitante)
-  const root = document.documentElement;
-  try { const t = localStorage.getItem('omn-theme'); if (t) root.dataset.theme = t; } catch(e) {}
-  document.getElementById('theme-btn').addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('omn-theme', root.dataset.theme); } catch(e) {}
-  });
+const CURSOS = [
+  { id:"ia-etica",     titulo:"IA ética y AI Act",                      modalidad:"Online",           horas:"", precio:"", pago:"", desc:"Qué exige el Reglamento europeo de IA y cómo aplicarlo en tu organización." },
+  { id:"blockchain",   titulo:"Blockchain y criptoactivos (MiCA)",       modalidad:"Online",           horas:"", precio:"", pago:"", desc:"Fundamentos técnicos y marco regulatorio europeo." },
+  { id:"discapacidad", titulo:"Discapacidad en entornos laborales",       modalidad:"Presencial",       horas:"", precio:"", pago:"", desc:"Inclusión real: adaptación de puestos, comunicación y liderazgo." },
+  { id:"datos",        titulo:"Gobernanza de datos",                     modalidad:"Online",           horas:"", precio:"", pago:"", desc:"Calidad, propiedad y uso ético de los datos." },
+  { id:"ciber",        titulo:"Ciberseguridad básica",                   modalidad:"Online",           horas:"", precio:"", pago:"", desc:"Hábitos seguros, RGPD y NIS2 para equipos." },
+  { id:"agro",         titulo:"Cultivo tecnificado de plantas medicinales", modalidad:"Presencial",    horas:"", precio:"", pago:"", desc:"Agricultura de precisión aplicada a Moringa y Artemisia." },
+  { id:"rv",           titulo:"Formación inmersiva en realidad virtual", modalidad:"Realidad virtual", horas:"", precio:"", pago:"", desc:"Aprende en entornos de RV con gafas o desde el navegador." },
+];
 
-  // Formulario: abre el correo del visitante con el mensaje rellenado
-  document.getElementById('contact-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, d = new FormData(f);
-    const body = `Nombre: ${d.get('nombre')}\nCorreo: ${d.get('email')}\nPerfil: ${d.get('perfil')}\nÁrea: ${d.get('area')}\n\n${d.get('mensaje')}`;
-    location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Contacto web OMN Hub')}&body=${encodeURIComponent(body)}`;
-  });
+const IGUALDAD_SERVICIOS = [
+  { titulo:"Plan de Igualdad con Equal AI", base:"LO 3/2007 · RD 901/2020", precio:"", pago:"", desc:"Diagnóstico, medidas, registro y seguimiento del plan, automatizado con IA." },
+  { titulo:"Registro y auditoría retributiva", base:"RD 902/2020",          precio:"", pago:"", desc:"Detección y corrección de la brecha salarial." },
+  { titulo:"Protocolo LGTBI",                  base:"RD 1026/2024",         precio:"", pago:"", desc:"Medidas planificadas y protocolo frente al acoso y la violencia." },
+  { titulo:"Protocolo de acoso sexual y por razón de sexo", base:"LO 3/2007, art. 48", precio:"", pago:"", desc:"Prevención, procedimiento y comunicación interna." },
+  { titulo:"Canal de denuncias",               base:"Ley 2/2023",           precio:"", pago:"", desc:"Sistema interno de información conforme a la ley." },
+];
+
+const IGUALDAD_FORMACION = [
+  { titulo:"Igualdad para la comisión negociadora", modalidad:"Online",           precio:"", pago:"", desc:"Formación para quienes negocian el plan de igualdad." },
+  { titulo:"Igualdad para toda la plantilla",       modalidad:"Online",           precio:"", pago:"", desc:"Sensibilización y obligaciones en igualdad." },
+  { titulo:"Prevención del acoso",                  modalidad:"Presencial",       precio:"", pago:"", desc:"Identificar, prevenir y actuar." },
+  { titulo:"Diversidad LGTBI en la empresa",        modalidad:"Realidad virtual", precio:"", pago:"", desc:"Formación inmersiva para el comité de igualdad." },
+];
+
+const NOTICIAS = [
+  { nombre:"Servimedia",               url:"https://www.servimedia.es",        desc:"Agencia de noticias española especializada en discapacidad y temas sociales." },
+  { nombre:"Discapnet",                url:"https://www.discapnet.es",         desc:"Portal de Fundación ONCE sobre discapacidad, empleo y tecnología." },
+  { nombre:"CERMI",                    url:"https://www.cermi.es",             desc:"Comité Español de Representantes de Personas con Discapacidad." },
+  { nombre:"Fundación ONCE",           url:"https://www.fundaciononce.es",     desc:"Empleo, formación y accesibilidad universal." },
+  { nombre:"W3C · WAI",                url:"https://www.w3.org/WAI/",          desc:"Normas internacionales de accesibilidad web (WCAG). En inglés." },
+  { nombre:"AbilityNet",               url:"https://abilitynet.org.uk",        desc:"Tecnología y discapacidad, Reino Unido. En inglés." },
+];
+
+/* ===================== RENDER DEL CATÁLOGO ===================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(item, opts){
+  const precio = item.precio ? esc(item.precio) : "Consultar precio";
+  const tag = item.modalidad || item.base || "";
+  return `<article class="card" data-mod="${esc(item.modalidad||'')}">
+    ${tag ? `<span class="tag">${esc(tag)}</span>` : ""}
+    <h3>${esc(item.titulo)}</h3>
+    <p>${esc(item.desc)}</p>
+    ${item.horas ? `<p class="meta">${esc(item.horas)}</p>` : ""}
+    <p class="price">${precio}</p>
+    <div class="row">
+      <button class="btn buy" data-pay="${esc(item.pago)}" data-name="${esc(item.titulo)}">${opts.buy}</button>
+      <button class="btn ghost" data-quote="${esc(item.titulo)}">${opts.ask}</button>
+    </div>
+  </article>`;
+}
+document.getElementById('cursos').innerHTML = CURSOS.map(c => card(c,{buy:"Inscribirme y pagar", ask:"Más información"})).join('');
+document.getElementById('igualdad-servicios').innerHTML = IGUALDAD_SERVICIOS.map(c => card(c,{buy:"Contratar y pagar", ask:"Pedir presupuesto"})).join('');
+document.getElementById('igualdad-formacion').innerHTML = IGUALDAD_FORMACION.map(c => card(c,{buy:"Inscribirme y pagar", ask:"Formación para mi empresa"})).join('');
+document.getElementById('noticias-lista').innerHTML = NOTICIAS.map(n => `<article class="card">
+  <h3>${esc(n.nombre)}</h3><p>${esc(n.desc)}</p>
+  <div class="row"><a class="btn ghost" href="${esc(n.url)}" target="_blank" rel="noopener">Leer noticias<span class="sr"> de ${esc(n.nombre)} (se abre en otra pestaña)</span></a></div>
+</article>`).join('');
+
+/* Filtro de cursos */
+document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.filter;
+  document.querySelectorAll('#cursos .card').forEach(c => c.hidden = !(f === 'todas' || c.dataset.mod === f));
+}));
+
+/* ===================== DIÁLOGOS ===================== */
+const open = id => document.getElementById(id).showModal();
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.open) open(t.dataset.open);
+  if (t.hasAttribute('data-close')) t.closest('dialog').close();
+  if (t.dataset.quote !== undefined){
+    document.getElementById('q-servicio').value = t.dataset.quote;
+    open('dlg-quote');
+  }
+  if (t.dataset.pay !== undefined){
+    if (t.dataset.pay) { location.href = t.dataset.pay; return; }
+    document.getElementById('pay-text').textContent =
+      `El pago online de «${t.dataset.name}» estará disponible muy pronto. Puedes reservar tu plaza ahora y te enviaremos el enlace de pago.`;
+    document.getElementById('pay-quote').onclick = () => {
+      document.getElementById('dlg-pay').close();
+      document.getElementById('q-servicio').value = "Reserva: " + t.dataset.name;
+      open('dlg-quote');
+    };
+    open('dlg-pay');
+  }
+  if (t.hasAttribute('data-pending')) { e.preventDefault(); alert('Página en preparación.'); }
+});
+
+/* ===================== ENVÍO DE FORMULARIOS ===================== */
+document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = f.querySelector('.msg'), data = new FormData(f);
+  data.append('formulario', f.dataset.form);
+  const show = t => { msg.textContent = t; msg.classList.add('show'); msg.focus?.(); };
+  if (CONFIG.formEndpoint){
+    try{
+      const r = await fetch(CONFIG.formEndpoint, {method:'POST', body:data, headers:{Accept:'application/json'}});
+      if (!r.ok) throw 0;
+      f.reset(); show('Recibido. Gracias. Te responderemos lo antes posible.');
+    }catch(_){ show('No se ha podido enviar. Inténtalo de nuevo en unos minutos.'); }
+  } else if (CONFIG.email){
+    const body = [...data].map(([k,v]) => `${k}: ${v}`).join('\n');
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Web OMN Hub · '+f.dataset.form)}&body=${encodeURIComponent(body)}`;
+  } else {
+    show('Formulario en preparación: todavía no está conectado.');
+  }
+}));
+
+/* ===================== ACCESIBILIDAD ===================== */
+const root = document.documentElement;
+const save = () => { try{ localStorage.setItem('omn-a11y', JSON.stringify({c:root.className, t:root.dataset.theme||''})); }catch(_){} };
+try{ const s = JSON.parse(localStorage.getItem('omn-a11y')||'null'); if (s){ root.className = s.c; if (s.t) root.dataset.theme = s.t; } }catch(_){}
+const toggle = (id, cls) => {
+  const b = document.getElementById(id);
+  b.setAttribute('aria-pressed', root.classList.contains(cls));
+  b.addEventListener('click', () => { b.setAttribute('aria-pressed', root.classList.toggle(cls)); save(); });
+};
+toggle('a-hc','hc'); toggle('a-sp','spacing'); toggle('a-ul','ulinks');
+document.getElementById('a-size').addEventListener('click', () => {
+  if (root.classList.contains('fs2')) root.classList.remove('fs2');
+  else if (root.classList.contains('fs1')) { root.classList.replace('fs1','fs2'); }
+  else root.classList.add('fs1');
+  save();
+});
+document.getElementById('a-theme').addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; save();
+});
+document.getElementById('a-reset').addEventListener('click', () => {
+  root.className = ''; delete root.dataset.theme;
+  document.querySelectorAll('.a11y [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', false));
+  save();
+});
+const readBtn = document.getElementById('a-read');
+if (!('speechSynthesis' in window)) readBtn.hidden = true;
+readBtn.addEventListener('click', () => {
+  if (speechSynthesis.speaking){ speechSynthesis.cancel(); readBtn.setAttribute('aria-pressed', false); return; }
+  const u = new SpeechSynthesisUtterance(document.getElementById('main').innerText);
+  u.lang = 'es-ES'; u.rate = .95; u.onend = () => readBtn.setAttribute('aria-pressed', false);
+  speechSynthesis.speak(u); readBtn.setAttribute('aria-pressed', true);
+});
+
+/* Menú móvil */
+const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+mb.addEventListener('click', () => mb.setAttribute('aria-expanded', menu.classList.toggle('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
 </script>
 </body>
 </html>
