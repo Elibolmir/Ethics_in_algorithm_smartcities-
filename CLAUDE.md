@@ -19,10 +19,11 @@ Léelo antes de cada tarea. Comprueba cada punto antes de enseñar un resultado.
 
 ## Identidad visual (obligatoria)
 - Azul OMN bonito, vivo y luminoso (azul Israel amable), con naranja suave y rosa suave. Fondo blanco.
-- Puntos del logo: oro rosa o níquel, con brillo.
+- **Logo oficial (fijado el 30-11-2026): azul cálido `#314a9b` con puntos de oro rosa `#d9806c`.** Usar siempre este; no proponer otros colores de logo.
 - PROHIBIDO: verde, marrón, amarillo mostaza, negro dominante, dibujos infantiles, personas generadas por IA, diseños fríos «de ordenador».
 - Letra fina, redondeada y legible para dislexia.
-- Logo original: `omn-plan-igualdad-ia/assets/logo-omn-hub-v2.png`. Logo 3D: `omn-web/logo3d.html` (forma trazada en `omn-web/logo3d_full.json`).
+- Kit de marca listo para la web: `omn-web/marca/` (PNG/WebP transparentes, icono, logo animado en bucle WebM/MP4/GIF, archivo 3D .glb, colores en `colores-omn.css`, guía en `README.md`).
+- Logo original plano: `omn-plan-igualdad-ia/assets/logo-omn-hub-v2.png`. Logo 3D interactivo: `omn-web/logo3d.html` (forma en `omn-web/logo3d_full.json`).
 
 ## Web
 - Prompt maestro completo: `omn-web/PROMPT_WEB_OMN.md`. Síguelo al pie de la letra, sobre todo el apartado PROCESO.

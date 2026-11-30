@@ -1,0 +1,17 @@
+/* OMN Hub · colores oficiales (fijados el 30-11-2026)
+   Pega este bloque en Elementor → Ajustes del sitio → CSS personalizado,
+   o úsalo como referencia para los colores globales. */
+:root{
+  --omn-azul:        #314a9b;  /* azul cálido oficial del logo */
+  --omn-azul-claro:  #5b72c4;  /* el mismo azul, más claro, para enlaces y detalles */
+  --omn-azul-suave:  #eef1fb;  /* fondos suaves */
+  --omn-oro-rosa:    #d9806c;  /* puntos del logo */
+  --omn-oro-rosa-claro: #f3c7bb;
+  --omn-naranja:     #ffab78;  /* naranja suave */
+  --omn-naranja-suave:#fff3ea;
+  --omn-rosa:        #f4a9bc;  /* rosa suave */
+  --omn-rosa-suave:  #fff0f4;
+  --omn-fondo:       #ffffff;
+  --omn-fondo-calido:#fdf4ef;  /* blanco cálido del logo animado */
+  --omn-texto:       #2b3366;
+}

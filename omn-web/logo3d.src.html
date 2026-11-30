@@ -44,16 +44,6 @@ button:focus-visible{outline:3px solid #ffab78;outline-offset:2px}
 <p class="hint">Arrastra para girarlo</p>
 <p class="note" id="note" aria-live="polite"></p>
 <div class="bar">
-  <div class="group" role="group" aria-label="Color del logo"><span>Logo</span>
-    <button data-body="w1" aria-pressed="true" title="Azul cálido profundo"><i class="sw" style="background:#314a9b"></i>1</button>
-    <button data-body="w2" aria-pressed="false" title="Azul cálido medio"><i class="sw" style="background:#3847a8"></i>2</button>
-    <button data-body="w3" aria-pressed="false" title="Azul cálido luminoso"><i class="sw" style="background:#4549ba"></i>3</button>
-  </div>
-  <div class="group" role="group" aria-label="Color de los puntos"><span>Puntos</span>
-    <button data-dots="rose" aria-pressed="true">Oro rosa</button>
-    <button data-dots="nickel" aria-pressed="false">Níquel</button>
-    <button data-dots="gold" aria-pressed="false">Dorado</button>
-  </div>
   <div class="group" role="group" aria-label="Descargar"><span>Descargar</span>
     <button class="dl" id="dlPng">Imagen PNG</button>
     <button class="dl" id="dlGlb">Archivo 3D</button>
@@ -127,6 +117,7 @@ button:focus-visible{outline:3px solid #ffab78;outline-offset:2px}
   const t0 = performance.now();
   const loop = now => {
     const t = (now - t0) / 1000;
+    window.__omnLogo = logo;
     if (window.__omnFrame) { window.__omnFrame(logo, dots); }
     else if (auto && !still){ logo.rotation.y += (Math.sin(t * .4) * .45 - logo.rotation.y) * .03; logo.rotation.x += (0 - logo.rotation.x) * .03; }
     r.render(scene, cam); requestAnimationFrame(loop);
