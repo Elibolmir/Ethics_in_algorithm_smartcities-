@@ -1,0 +1,41 @@
+AUDITOR ESTRATÉGICO — GUÍA RÁPIDA
+=================================
+
+QUÉ ES
+Tu aplicación de auditoría. Dejas documentos en una carpeta y un
+equipo de 6 expertos IA los revisa y te escribe un informe.
+
+  Expertos: abogado europeo · médico · vida cotidiana · financiero ·
+            tecnología e IA · catedrático
+  Skills:   /auditar · /revision-estrategica
+
+CARPETAS
+  01_DOCUMENTOS_PARA_AUDITAR  -> mete aquí tus documentos (PDF, Word, txt...)
+  02_INFORMES                 -> aquí aparecen los informes
+
+INSTALACIÓN (una sola vez)
+1. Descomprime el zip y deja la carpeta "Auditor-Estrategico" en tu Escritorio.
+2. Instala Claude Code (necesita tu cuenta de Claude Pro o Max):
+     https://claude.com/claude-code
+   O usa la app de escritorio de Claude, pestaña "Code".
+
+USO DIARIO
+Opción A — App de escritorio de Claude:
+   Pestaña Code > elegir carpeta > Escritorio/Auditor-Estrategico
+   Escribe: /auditar
+
+Opción B — Doble clic:
+   Mac:     "Abrir Auditor (Mac).command"
+            (la primera vez: clic derecho > Abrir, para que macOS lo permita)
+   Windows: "Abrir Auditor (Windows).bat"
+
+Opción C — Hablar con un experto concreto:
+   "Pregunta al abogado-europeo si esta cláusula es válida en Italia"
+   "Que el medico-salud me haga una rutina de ejercicio"
+
+CONSEJOS
+- Si un Word o Excel no se lee bien, guárdalo como PDF.
+- Los documentos originales nunca se modifican.
+- Las IA pueden equivocarse: todo lo no comprobado aparece como
+  "No verificado". En temas legales, médicos o financieros
+  importantes, valida con un profesional colegiado.
