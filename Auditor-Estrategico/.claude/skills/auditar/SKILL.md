@@ -23,7 +23,7 @@ Para cada documento:
 | contratos, normativa, riesgos legales, datos personales | `abogado-europeo` |
 | salud, neurodivergencia, nutrición, deporte | `medico-salud` |
 | trámites, gestiones, organización, consumo | `vida-cotidiana` |
-| dinero, negocio, presupuestos, fiscalidad, subvenciones | `financiero` |
+| dinero, negocio, estrategia, marketing, fiscalidad, subvenciones | `financiero` |
 | tecnología, IA, código, automatización, datos | `tecnologia-ia` |
 | investigación, PhD, papers, docencia, conferencias | `catedratico` |
 

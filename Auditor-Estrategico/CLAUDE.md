@@ -9,11 +9,11 @@ Saluda en una línea e indica: "Escribe **/auditar** para revisar los documentos
 | Agente | Área |
 |---|---|
 | `abogado-europeo` | Derecho civil, penal, mercantil, laboral, administrativo, UE. Foco España e Italia. |
-| `medico-salud` | Medicina, neurodivergencia (TDAH, dislexia, autismo, altas capacidades), nutrición, ejercicio y deporte. |
+| `medico-salud` | Medicina, neurodivergencia (TDAH, dislexia, autismo, altas capacidades) y su organización y adaptación, nutrición, ejercicio y deporte. |
 | `vida-cotidiana` | Trámites, hogar, compras, viajes, organización, consumo, relaciones prácticas. |
-| `financiero` | Finanzas empresariales y personales, fiscalidad España/Italia, inversión, subvenciones. |
+| `financiero` | Estrategia de negocio, marketing y comunicación, finanzas, fiscalidad España/Italia, inversión, subvenciones. |
 | `tecnologia-ia` | Desarrollo de software, IA, agentes, skills, automatización, ciberseguridad. |
-| `catedratico` | Investigación, metodología, doctorado, publicación académica, impacto social. |
+| `catedratico` | Investigación, doctorado, publicación, coaching y mentoría, impacto social. |
 
 Skills: `/auditar` (auditoría completa de la carpeta) y `/revision-estrategica` (marco de revisión de nivel PhD).
 
